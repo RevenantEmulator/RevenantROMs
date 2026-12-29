@@ -2,7 +2,7 @@
   <img src=".github/banner.png" alt="Revenant ROMs: a ROM archive for the Revenant emulator" width="100%">
 </p>
 
-# RevenantROMs
+# Revenant ROM Archive
 
 This is a ROM archive for the Revenant emulator. It contains a wide variety of the following:
 - firmware and BIOS images;
