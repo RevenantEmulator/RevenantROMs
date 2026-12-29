@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/banner.png" alt="Revenant ROMs: a ROM archive for the Revenant emulator" width="640">
+  <img src=".github/banner.png" alt="Revenant ROMs: a ROM archive for the Revenant emulator" width="100%">
 </p>
 
 # RevenantROMs
