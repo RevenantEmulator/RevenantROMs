@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/banner.png" alt="Revenant ROMs: a ROM archive for the Revenant emulator" width="640">
+</p>
+
 # RevenantROMs
 
 This is a ROM archive for the Revenant emulator. It contains a wide variety of the following:
