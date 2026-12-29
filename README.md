@@ -1,12 +1,17 @@
 # RevenantROMs
 
-ROM archive for the Revenant emulator: firmware and BIOS images, video and character ROMs, controller ROMs, CHIP-8 programs and CPU test programs.
+This is a ROM archive for the Revenant emulator. It contains a wide variety of the following:
+- firmware and BIOS images;
+- video and character ROMs;
+- controller ROMs;
+- CHIP-8 programs;
+- CPU test programs.
 
-Every file is listed in [`MANIFEST.tsv`](MANIFEST.tsv) with its size, SHA-256, kind, the machines that use it, the original name and path, and where it came from. Check a copy with `sha256sum` against that manifest.
+Every file is listed in the generated [`MANIFEST.tsv`](MANIFEST.tsv) with its size, SHA-256 checksum, kind, the machines that use it, the original name and path, and where it came from. If you'd like to verify the integrity, check with a copy of `sha256sum` (or a similar program) against the manifests.
 
 ## Layout
 
-Machines are grouped by vendor, then by model:
+Machines are grouped by vendor and then by model.
 
 ```
 <vendor>/<model>/<kind>/      ROMs for one machine, e.g. apple/mac-plus/bios/
@@ -18,7 +23,7 @@ tests/cpu/<cpu>/              CPU test programs
 chip8/cosmac-vip/             CHIP-8 program pack, with its own README and CHANGELOG
 ```
 
-Kinds:
+Kinds of firmware:
 
 - `bios`: system firmware
 - `video-bios`: video card BIOS
@@ -32,12 +37,12 @@ The kind is assigned from folder and file names, so check it when you add a file
 
 ## Adding a file
 
-1. Put it under `<vendor>/<model>/<kind>/`, or under `apple/shared/` if another Apple machine uses the identical image.
+1. Put it under `<vendor>/<model>/<kind>/`, or under `apple/shared/` if another (Apple) machine uses the identical image.
 2. Keep the original file name unless it collides with another file in the same folder.
-3. Add a row to `MANIFEST.tsv` with the path, size, SHA-256, kind, machines, origin and source URL. Use tabs between fields.
-4. Do not add disk images (`.dsk`, `.imd`, `.tap`), audio samples or anything else that is not a ROM image. Those stay with the emulator.
+3. Add a row to `MANIFEST.tsv` with the path, size, SHA-256, kind, machines, origin and source URL. Please use tabs between fields.
+4. Do NOT add disk images (`.dsk`, `.imd`, `.tap`), audio samples or anything else that is not a ROM image.
 
-## Notes
+## Notes & License warning
 
-- Each file keeps the rights and licence of its original author or vendor. Nothing here is relicensed.
-- `MANIFEST.tsv` is the record of where each file came from. If you find a file that should not be here, say so in an issue on this repository.
+- Please make an issue if there are files here that don't belong.
+- IMPORTANT! - Each file keeps the rights and licence of its original author or vendor. Nothing here is relicensed.
