@@ -6,13 +6,17 @@ Every file is listed in [`MANIFEST.tsv`](MANIFEST.tsv) with its size, SHA-256, k
 
 ## Layout
 
-| Folder | What goes there |
-|---|---|
-| `machines/<id>/<kind>/` | ROMs for one machine. `<id>` is the machine's `-M` id in Revenant (`ibmxt`, `macplus`, `pc98`, ...). |
-| `shared/<kind>/` | Identical images used by more than one machine, stored once. The manifest's `machines` column lists every user. |
-| `video-cards/<kind>/` | Add-in video and character ROMs that are not tied to one board. |
-| `chip8/` | The CHIP-8 program pack (`games/`, `demos/`, `hires/`, `programs/`) with the pack's own README and CHANGELOG. |
-| `test-programs/` | CPU exerciser programs (8080 and Z80). |
+Machines are grouped by vendor, then by model:
+
+```
+<vendor>/<model>/<kind>/      ROMs for one machine, e.g. apple/mac-plus/bios/
+apple/shared/                 ROMs used by several Apple machines, stored once
+video/<brand>/<card>/         video card ROMs, e.g. video/radeon/hd-4770/
+storage/<controller>/         disk controller ROMs, e.g. storage/xebec/ibm-xt-hdc/
+generic/<board>/              unbranded clone boards
+tests/cpu/<cpu>/              CPU test programs
+chip8/cosmac-vip/             CHIP-8 program pack, with its own README and CHANGELOG
+```
 
 Kinds:
 
@@ -22,13 +26,13 @@ Kinds:
 - `controller`: keyboard, power or other controller firmware
 - `option-rom`: add-in card firmware
 - `game-rom`: console game image
-- `chip8-program`, `test-program`: as named
+- `programs`, `demos`, `games`, `hires`: CHIP-8 program categories
 
 The kind is assigned from folder and file names, so check it when you add a file.
 
 ## Adding a file
 
-1. Put it under `machines/<id>/<kind>/`, or under `shared/<kind>/` if another machine uses the identical image.
+1. Put it under `<vendor>/<model>/<kind>/`, or under `apple/shared/` if another Apple machine uses the identical image.
 2. Keep the original file name unless it collides with another file in the same folder.
 3. Add a row to `MANIFEST.tsv` with the path, size, SHA-256, kind, machines, origin and source URL. Use tabs between fields.
 4. Do not add disk images (`.dsk`, `.imd`, `.tap`), audio samples or anything else that is not a ROM image. Those stay with the emulator.
